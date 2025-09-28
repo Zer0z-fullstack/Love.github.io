@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY LOVE💛💙💚</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e6f0ff, #c5e1f9);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .intro p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #0d47a1;
+        }
+        
+        .album {
+            background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(66, 133, 244, 0.2);
+            border: 2px solid #90caf9;
+            margin-bottom: 40px;
+        }
+        
+        .album-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .album-header h2 {
+            color: #0d47a1;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .album-header p {
+            color: #1565c0;
+            font-size: 1.1rem;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            height: 280px;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(21, 101, 192, 0.3);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 71, 161, 0.85);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 71, 161, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 0 25px rgba(13, 71, 161, 0.8);
+            border: 3px solid #bbdefb;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            background: rgba(21, 101, 192, 0.9);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .lightbox-close:hover {
+            background: rgba(13, 71, 161, 1);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+        
+        .lightbox-prev, .lightbox-next {
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            background: rgba(30, 136, 229, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: rgba(21, 101, 192, 1);
+        }
+        
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            background: rgba(13, 71, 161, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            color: white;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        footer p {
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .gallery-item {
+                height: 220px;
+            }
+            
+            .lightbox-prev, .lightbox-next {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Álbum Exclusivo da MY LOVE💛💙💚</h1>
+    </header>
+    
+    <div class="container">
+        <div class="intro">
+            <p>Um álbum especial dedicado apenas à Mariana, com seus melhores momentos e sorrisos que iluminam qualquer lugar!</p>
+        </div>
+        
+        <div class="album">
+            <div class="album-header">
+                <h2>Meu Primeiro Amor</h2>
+                <p>Cada foto é um tesouro, cada momento uma lembrança eterna</p>
+            </div>
+            
+            <div class="gallery">
+                <!-- Fotos da Mariana -->
+                <div class="gallery-item">
+                    <img src="IMG_20240615_221928_905.jpg" alt="Mariana sorrindo">
+                    <div class="gallery-caption">Primeira foto que você me mandou</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="Screenshot_20241204-203855~2.png" alt="Mariana com olhar doce">
+                    <div class="gallery-caption">Maria chiquinha</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="Screenshot_20241211-214154.png" alt="Mariana descontraída">
+                    <div class="gallery-caption">Outfit do papis</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250121_234606_859.jpg" alt="Mariana pensativa">
+                    <div class="gallery-caption">Beijinho no ombro</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250118_225715_039.jpg" alt="Mariana estilosa">
+                    <div class="gallery-caption">Regata do ex</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250121_234620_637.jpg" alt="Mariana na natureza">
+                    <div class="gallery-caption">Biquinho</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250129_132225_677.jpg" alt="Mariana feliz">
+                    <div class="gallery-caption">Indo para a escola, a diva</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250202_181304_992 (1).jpg" alt="Mariana única">
+                    <div class="gallery-caption">Afrodite?</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250202_181308_157 (1).jpg" alt="Mariana encantadora">
+                    <div class="gallery-caption">A deusa que eu venero</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250203_182322_520.jpg" alt="Mariana autêntica">
+                    <div class="gallery-caption">Pijama</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250208_212600_467.jpg" alt="Mariana espontânea">
+                    <div class="gallery-caption">Na casa da vóvó</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="IMG_20250209_195511_457.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Sorriso perfeito</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250209_220633_733.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Celebridade?</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250303_104056_437.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">A divindade e o crush dela</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250305_212509_952.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Preto e branco combina né?🙄</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250224_122336_460.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">A mais mais</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250326_185609_817.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Olhos hipnotizantes</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250405_172726_685.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Outfit de paty😍</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250407_133827_887.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Mari de óculos🤤</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250410_203557_081 (1).jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Nada a declarar(coxas e tudo em você)🤤</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250511_221139_490.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">...</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20240602_180642_465.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">Olhos verdes ou marrom? Não sei, só reparo na sua boca</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Screenshot_20241214-180436.png" alt="Mariana especial">
+                    <div class="gallery-caption">Sorriso desconcertante</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="original_3097ad5c-21b6-428c-a6f1-c466e23a6a1e_Screenshot_20241214-171334.png" alt="Mariana especial">
+                    <div class="gallery-caption">Patyzinha😍</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Screenshot_20241214-231304.png" alt="Mariana especial">
+                    <div class="gallery-caption">Cânticos 4:7</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Screenshot_20250109-105715.png" alt="Mariana especial">
+                    <div class="gallery-caption">Provérbios 31:29</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Screenshot_20250109-105734.png" alt="Mariana especial">
+                    <div class="gallery-caption">Efésios 5:25</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="IMG_20250517_200130_222.jpg" alt="Mariana especial">
+                    <div class="gallery-caption">A ultima foto...(1 coríntios 13:7)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" id="lightbox-close">&times;</span>
+            <img src="" alt="" id="lightbox-image">
+            <div class="lightbox-nav">
+                <div class="lightbox-prev" id="lightbox-prev">&#10094;</div>
+                <div class="lightbox-next" id="lightbox-next">&#10095;</div>
+            </div>
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Feito com ❤️ especialmente para Mariana</p>
+        <p>Um presente do coração para celebrar quem você é</p>
+    </footer>
+
+    <script>
+        // Funcionalidade da galeria
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        
+        let currentImageIndex = 0;
+        const images = [];
+        
+        // Coletar todas as imagens da galeria
+        function collectImages() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                const img = item.querySelector('img');
+                const caption = item.querySelector('.gallery-caption').textContent;
+                images.push({
+                    src: img.src,
+                    caption: caption
+                });
+            });
+        }
+        
+        // Abrir lightbox
+        document.querySelectorAll('.gallery-item').forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentImageIndex = index;
+                showImageInLightbox(currentImageIndex);
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Mostrar imagem no lightbox
+        function showImageInLightbox(index) {
+            if (index >= 0 && index < images.length) {
+                lightboxImage.src = images[index].src;
+                lightboxCaption.textContent = images[index].caption;
+                currentImageIndex = index;
+            }
+        }
+        
+        // Fechar lightbox
+        lightboxClose.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Fechar lightbox clicando fora da imagem
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Navegação entre imagens
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navigateImages(-1);
+        });
+        
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navigateImages(1);
+        });
+        
+        // Navegação com teclado
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'ArrowLeft') {
+                    navigateImages(-1);
+                } else if (e.key === 'ArrowRight') {
+                    navigateImages(1);
+                } else if (e.key === 'Escape') {
+                    lightbox.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+        
+        function navigateImages(direction) {
+            let newIndex = currentImageIndex + direction;
+            
+            if (newIndex < 0) {
+                newIndex = images.length - 1;
+            } else if (newIndex >= images.length) {
+                newIndex = 0;
+            }
+            
+            showImageInLightbox(newIndex);
+        }
+        
+        // Coletar imagens quando a página carregar
+        window.addEventListener('load', () => {
+            collectImages();
+        });
+    </script>
+</body>
+</html>
